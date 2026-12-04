@@ -34,10 +34,15 @@ inline code or URLs is changed.
 `Tidy`, which this plugin's own summary starts with) and puts the ticked ones back to the
 revision before that edit. Pages edited again since are left out.
 
+## Large wikis
+
+Scans run in batches: **Show at most** (default 50) pages that need fixing are listed at a time, and each batch also stops after about 20 seconds. Save the batch, then scan again or click **Continue with the next pages**. Undo works in the same batches.
+
 ## Notes
 
 * Pages are saved as minor edits under your name; no subscription mails are sent.
 * Pages being edited (locked) are skipped.
+* The search index isn't updated directly; DokuWiki re-indexes changed pages itself.
 * `wiki:syntax` is skipped by default; it shows this markup on purpose.
 
 License: GPL 2

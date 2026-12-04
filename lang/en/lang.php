@@ -27,6 +27,14 @@ $lang['ns']      = 'Namespace';
 $lang['ns_all']  = 'whole wiki';
 $lang['exclude'] = 'Skip pages';
 $lang['scan']    = 'Scan';
+$lang['limit']   = 'Show at most';
+$lang['limit_hint'] = 'Pages that need fixing are shown in batches of this many (0 = no limit). Each batch also stops after about 20 seconds, so large wikis work in steps: save a batch, then carry on.';
+$lang['progress']       = '(Pages %1$d to %2$d of %3$d.)';
+$lang['stopped_limit']  = 'This batch is full.';
+$lang['stopped_time']   = 'Stopped after 20 seconds to stay within the server\'s time limit.';
+$lang['continue']       = 'Continue with the next pages';
+$lang['time_left_apply'] = '%d ticked page(s) were not saved yet (time limit). Scan this batch again and save the rest.';
+$lang['look_at_more']   = 'Showing the first %1$d of %2$d.';
 
 $lang['results']      = 'Results';
 $lang['summary_line'] = '%1$d pages scanned: %2$d can be fixed, %3$d only have things to look at.';

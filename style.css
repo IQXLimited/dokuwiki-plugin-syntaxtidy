@@ -18,3 +18,6 @@
 .plugin_syntaxtidy pre.syntaxtidy-diff .hunk { color: #6f42c1; }
 .plugin_syntaxtidy .syntaxtidy-bar { display: flex; gap: 1em; align-items: center; position: sticky; bottom: 0; background: __background__; padding: .5em 0; margin: 0; }
 .plugin_syntaxtidy .syntaxtidy-done { background: __background_alt__; padding: .5em .8em; border-radius: 4px; margin: 0 0 1em; }
+.plugin_syntaxtidy input.syntaxtidy-limit { width: 5em; }
+.plugin_syntaxtidy .syntaxtidy-hint { color: __text_neu__; font-size: .9em; margin: -.5em 0 1em; }
+.plugin_syntaxtidy .syntaxtidy-next { background: __background_alt__; padding: .5em .8em; border-radius: 4px; display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
