@@ -1,0 +1,1 @@
+DokuWiki "Mort" parses some markup more strictly, so a few things on older pages no longer render as intended. This tool finds them and shows every change before anything is saved. Pages are saved as minor edits under your name, so each change can be reverted from the page history, or all at once with **Undo a run**. Nothing inside code, file, nowiki or html blocks is changed.

@@ -1,0 +1,20 @@
+.dokuwiki .plugin_syntaxtidy fieldset { display: block; text-align: left; width: auto; max-width: 52em; border: 1px solid __border__; border-radius: 4px; padding: .6em 1em; margin: 0 0 1em; }
+.plugin_syntaxtidy legend { font-weight: bold; padding: 0 .3em; width: auto; border: 0; margin: 0; font-size: 1em; }
+.dokuwiki .plugin_syntaxtidy .syntaxtidy-fix { display: block; text-align: left; margin: .4em 0; }
+.plugin_syntaxtidy .syntaxtidy-fix small { display: block; margin-left: 1.6em; color: __text_neu__; }
+.plugin_syntaxtidy .syntaxtidy-where { display: flex; flex-wrap: wrap; gap: .8em; align-items: center; margin: 0 0 1em; }
+.plugin_syntaxtidy .syntaxtidy-where input[type=text] { width: 14em; }
+.plugin_syntaxtidy .syntaxtidy-modes a { display: inline-block; padding: .3em .9em; border: 1px solid __border__; border-radius: 999px; margin-right: .3em; text-decoration: none; }
+.plugin_syntaxtidy .syntaxtidy-modes a.on { background: __background_alt__; font-weight: bold; }
+.plugin_syntaxtidy .syntaxtidy-page { border-top: 1px solid __border__; padding: .6em 0; }
+.plugin_syntaxtidy .syntaxtidy-pagehead { font-weight: bold; }
+.plugin_syntaxtidy .syntaxtidy-counts { color: __text_neu__; font-size: .9em; margin-left: .5em; }
+.plugin_syntaxtidy .syntaxtidy-review { margin: .3em 0 .3em 1.5em; color: #8a5a00; font-size: .92em; }
+.plugin_syntaxtidy .syntaxtidy-edit { font-size: .85em; margin-left: .5em; }
+.plugin_syntaxtidy details summary { cursor: pointer; font-size: .9em; margin-top: .3em; }
+.plugin_syntaxtidy pre.syntaxtidy-diff { font-size: 12px; max-height: 30em; overflow: auto; white-space: pre; }
+.plugin_syntaxtidy pre.syntaxtidy-diff .add { color: #1e7e34; background: #e6ffed; display: inline-block; min-width: 100%; }
+.plugin_syntaxtidy pre.syntaxtidy-diff .del { color: #b31d28; background: #ffeef0; display: inline-block; min-width: 100%; }
+.plugin_syntaxtidy pre.syntaxtidy-diff .hunk { color: #6f42c1; }
+.plugin_syntaxtidy .syntaxtidy-bar { display: flex; gap: 1em; align-items: center; position: sticky; bottom: 0; background: __background__; padding: .5em 0; margin: 0; }
+.plugin_syntaxtidy .syntaxtidy-done { background: __background_alt__; padding: .5em .8em; border-radius: 4px; margin: 0 0 1em; }
