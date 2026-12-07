@@ -14,6 +14,8 @@ $lang['mode_undo'] = 'Undo a run';
 $lang['fixes']   = 'Fixes';
 $lang['fix_formatting']            = 'Spaces inside formatting';
 $lang['fix_formatting_hint']       = '** Not required ** becomes **Not required**. The same for __underline__, //italic//, \'\'monospace\'\' and <sub>, <sup>, <del>. With spaces just inside the markers they are no longer formatted.';
+$lang['fix_word_gaps']             = 'Keep the gap next to the word';
+$lang['fix_word_gaps_hint']        = 'With "Spaces inside formatting": a removed space that separated the text from the next word moves outside the marker, so "my //dodgy //text" becomes "my //dodgy// text" instead of running into "dodgytext". Recommended.';
 $lang['fix_spacer_slash']          = 'Lines with only //';
 $lang['fix_spacer_slash_hint']     = 'Old spacer lines that now show as literal slashes. Between two lines of text one becomes a blank line, otherwise it is removed.';
 $lang['fix_trailing_spaces']       = 'Spaces at the end of lines';
@@ -49,6 +51,7 @@ $lang['look_at_intro'] = 'Nothing here is changed automatically. Each needs a pe
 $lang['edit']         = 'edit';
 
 $lang['count_formatting']       = '%d formatting';
+$lang['count_word_gaps']        = '%d gap(s) kept';
 $lang['count_spacer_slash']     = '%d // line(s)';
 $lang['count_spacer_backslash'] = '%d \\\\ line(s)';
 $lang['count_trailing_spaces']  = '%d trailing space(s)';

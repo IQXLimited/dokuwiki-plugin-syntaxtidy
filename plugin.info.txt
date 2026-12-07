@@ -1,7 +1,7 @@
 base   syntaxtidy
 author IQX Limited
 email  support@iqx.co.uk
-date   2026-12-05
+date   2026-12-07
 name   Syntax Tidy
 desc   Finds and fixes markup that DokuWiki "Mort" renders differently (spaces inside ** bold **, stray // lines, trailing spaces, indented ----), with a diff of every change, and can undo a run.
 url    https://github.com/IQXLimited/dokuwiki-plugin-syntaxtidy

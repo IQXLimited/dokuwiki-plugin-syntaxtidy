@@ -11,6 +11,7 @@ finds it, shows a diff of every proposed change, and saves only the pages you ti
 | Fix | Before | After | Default |
 |---|---|---|---|
 | Spaces inside formatting | `** Not required **` | `**Not required**` (also `__ __`, `// //`, `'' ''`, `<sub>`, `<sup>`, `<del>`) | on |
+| Keep the gap next to the word | `//dodgy //text` | `//dodgy// text` instead of `//dodgy//text`: a removed space that separated the text from the next word moves outside the marker (not before punctuation). Works with the fix above; recommended | off |
 | Lines with only `//` | a `//` spacer line, now shown as literal slashes | a blank line between text, otherwise removed | on |
 | Spaces at the end of lines | including tabs and non-breaking spaces | removed | on |
 | Indented horizontal rules | ` ----` | `----` | on |

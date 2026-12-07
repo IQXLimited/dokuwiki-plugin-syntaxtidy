@@ -20,6 +20,17 @@ class TidyTest extends DokuWikiTest
         $this->assertSame(['formatting' => 5], $r['count']);
     }
 
+    public function testSpaceMovedOutside(): void
+    {
+        $t = "My clumsy //dodgy //following text and **x **, then ** y**z\nstart// a //end ''m ''n";
+        $r = (new Tidy(['formatting', 'word_gaps']))->page($t);
+        $this->assertSame("My clumsy //dodgy// following text and **x**, then **y**z\nstart //a// end ''m'' n", $r['text']);
+        $this->assertSame(['formatting' => 5, 'word_gaps' => 3], array_filter($r['count']));
+        // off by default: spaces are just removed
+        $r = (new Tidy())->page($t);
+        $this->assertSame("My clumsy //dodgy//following text and **x**, then **y**z\nstart//a//end ''m''n", $r['text']);
+    }
+
     public function testUrlsAndCodeUntouched(): void
     {
         $t = "see https://example.com/a// and http://x.y/ // z\n<code>\n** z **\n//\n</code>\n%%** p **%%\n`** q **`";

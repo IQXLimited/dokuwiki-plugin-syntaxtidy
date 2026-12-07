@@ -16,6 +16,7 @@ class Tidy
     /** fix => on by default */
     public const FIXES = [
         'formatting'       => true,   // ** bold ** => **bold** (also __ // '' <sub> <sup> <del>)
+        'word_gaps'        => false,  // with formatting: keep a removed space as a gap outside the delimiter
         'spacer_slash'     => true,   // lines with nothing but //
         'trailing_spaces'  => true,   // spaces, tabs and non-breaking spaces at line ends
         'hr'               => true,   // " ----" => "----"
@@ -158,28 +159,51 @@ class Tidy
 
     /**
      * Remove spaces just inside formatting delimiters, which stop them working now.
+     *
+     * With the word_gaps option, a space that separated the formatted text from the next or
+     * previous word is moved outside the delimiter, so "my //dodgy //text" becomes
+     * "my //dodgy// text", not "my //dodgy//text" (but not before punctuation: "**x **," becomes "**x**,").
      */
     protected function fixFormatting(string $line): string
     {
         $ws = '[ \t\x{00A0}]';
-        $trim = function (string $open, string $inner, string $close, string $whole) use ($ws): string {
+        // $before/$after: the characters next to the whole match ('' at the start/end of the text)
+        $trim = function (string $open, string $inner, string $close, string $whole, string $before, string $after) use ($ws): string {
             $t = preg_replace("/^$ws+|$ws+\$/u", '', $inner);
             if ($t === '' || $t === $inner) return $whole;
             $this->count['formatting']++;
-            return $open . $t . $close;
+            if (!$this->fixes['word_gaps']) return $open . $t . $close;
+            $lead = preg_match("/^$ws/u", $inner) && $before !== '' && !preg_match("/^$ws/u", $before) ? ' ' : '';
+            $tail = preg_match("/$ws\$/u", $inner) && $after !== '' && !preg_match("/^$ws|^[.,;:!?)\\]]/u", $after) ? ' ' : '';
+            if ($lead !== '' || $tail !== '') $this->count['word_gaps']++;
+            return $lead . $open . $t . $close . $tail;
+        };
+        // run $re over $text, giving the callback the characters on either side of each match
+        $around = static function (string $re, string $text, callable $fn): string {
+            return preg_replace_callback($re, static function ($m) use ($text, $fn) {
+                $start = $m[0][1];
+                $end = $start + strlen($m[0][0]);
+                $before = $start > 0 ? (preg_match('/.$/su', substr($text, 0, $start), $b) ? $b[0] : '') : '';
+                $after = $end < strlen($text) ? (preg_match('/^./su', substr($text, $end), $a) ? $a[0] : '') : '';
+                return $fn(array_column($m, 0), $before, $after);
+            }, $text, -1, $count, PREG_OFFSET_CAPTURE);
         };
         $parts = $this->split($line);
         foreach ($parts as $i => $part) {
             if ($i % 2) {
                 // ''monospace'' itself
-                if (preg_match("/^''(.+)''\$/su", $part, $m)) $parts[$i] = $trim("''", $m[1], "''", $part);
+                if (preg_match("/^''(.+)''\$/su", $part, $m)) {
+                    $parts[$i] = $trim("''", $m[1], "''", $part, $i > 0 ? mb_substr($parts[$i - 1], -1) : '',
+                        mb_substr($parts[$i + 1] ?? '', 0, 1));
+                }
                 continue;
             }
             foreach (['**' => '\*\*', '__' => '__', '//' => '\/\/'] as $d => $re) {
-                $part = preg_replace_callback("/$re(.+?)$re/u", static fn($m) => $trim($d, $m[1], $d, $m[0]), $part);
+                $part = $around("/$re(.+?)$re/u", $part,
+                    static fn($m, $b, $a) => $trim($d, $m[1], $d, $m[0], $b, $a));
             }
-            $parts[$i] = preg_replace_callback('/<(sub|sup|del)>(.+?)<\/\1>/u',
-                static fn($m) => $trim("<$m[1]>", $m[2], "</$m[1]>", $m[0]), $part);
+            $parts[$i] = $around('/<(sub|sup|del)>(.+?)<\/\1>/u', $part,
+                static fn($m, $b, $a) => $trim("<$m[1]>", $m[2], "</$m[1]>", $m[0], $b, $a));
         }
         return implode('', $parts);
     }
